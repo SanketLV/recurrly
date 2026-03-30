@@ -1,6 +1,14 @@
 import "@/global.css";
-import { Stack } from "expo-router";
+import { Redirect, Slot } from "expo-router";
+import { useState } from "react";
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const [isSignedIn] = useState(true);
+
+  return (
+    <>
+      {isSignedIn && <Redirect href="/(tabs)" />}
+      <Slot />
+    </>
+  );
 }
